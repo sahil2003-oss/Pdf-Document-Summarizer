@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Docling Sample HTML</title>
+</head>
+<body>
+
+  <h1>Docling Sample HTML Page</h1>
+  <p>
+    Yeh ek sample HTML file hai jisme headings, paragraphs, lists, table aur code block hai.
+    Isse Docling me pass karke dekhein ki structure kitna sahi nikalta hai.
+  </p>
+
+  <h2>1. Lists</h2>
+  <p>Unordered list:</p>
+  <ul>
+    <li>PDF</li>
+    <li>DOCX
+      <ul>
+        <li>Tables</li>
+        <li>Images</li>
+      </ul>
+    </li>
+    <li>HTML</li>
+  </ul>
+
+  <p>Ordered list:</p>
+  <ol>
+    <li>Install docling</li>
+    <li>Convert the document</li>
+    <li>Export to markdown</li>
+  </ol>
+
+  <h2>2. Table</h2>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>City</th>
+        <th>Salary (INR)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>101</td><td>Aarav Mehta</td><td>Engineering</td><td>Indore</td><td>1,250,000</td></tr>
+      <tr><td>102</td><td>Priya Nair</td><td>Marketing</td><td>Mumbai</td><td>980,000</td></tr>
+      <tr><td>103</td><td>Rohan Verma</td><td>Finance</td><td>Delhi</td><td>1,100,000</td></tr>
+      <tr><td>104</td><td>Sneha Iyer</td><td>Engineering</td><td>Bengaluru</td><td>1,420,000</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Code block (indentation check)</h2>
+  <p>Neeche Python code hai, jisme indentation important hai:</p>
+<pre><code>def find_max(numbers):
+    max_value = numbers[0]
+    for n in numbers:
+        if n &gt; max_value:
+            max_value = n
+    return max_value
+
+class Greeter:
+    def __init__(self, name):
+        self.name = name
+
+    def greet(self):
+        if self.name:
+            print(f"Hello, {self.name}!")
+        else:
+            print("Hello, stranger!")
+</code></pre>
+
+  <h2>4. Quote and Link</h2>
+  <blockquote>
+    Good parsing preserves structure, not just words.
+  </blockquote>
+  <p>
+    More details: <a href="https://docling-project.github.io/docling/">Docling documentation</a>.
+  </p>
+
+</body>
+</html>
