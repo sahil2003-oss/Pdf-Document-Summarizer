@@ -8,6 +8,12 @@ import hashlib
 
 load_dotenv()
 
+
+@st.cache_resource
+def get_genai_client():
+    return genai.Client()
+
+
 st.set_page_config(layout="centered", page_title="My First RAG Based App")
 st.title("PDF Document Summarizer")
 uploaded_file = st.file_uploader("Choose a PDF file", type=["pdf"])
@@ -32,9 +38,9 @@ def generate_answer(query, relevent_docs):
 
     User Question: {query}
     Answer:"""
-    client = genai.Client()
+    client = get_genai_client()
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-2.5-flash",  # this is Gemini's LLM model for response generation
         contents=prompt,
     )
     return response.text
@@ -44,7 +50,7 @@ if uploaded_file is not None:
     file_hash = hashlib.md5(uploaded_file.getvalue()).hexdigest()
     if st.session_state.get("processed_hash") != file_hash:
         with st.spinner("processing pdf..."):
-            from Data_Ingestion_Pipeline_by_Docling_Loader import run_ingestion_pipeline
+            from data_ingestion_by_llama_cloud import run_ingestion_pipeline
 
             with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as temp_file:
                 temp_file.write(uploaded_file.getvalue())
@@ -70,7 +76,7 @@ if st.button("Submit"):
     elif not query.strip():
         st.warning("ask your query or question!!")
     else:
-        relevent_docs = st.session_state.db.similarity_search(query, k=15)
+        relevent_docs = st.session_state.db.similarity_search(query, k=6)
         with st.spinner("Generating Answer"):
             answer = generate_answer(query, relevent_docs)
 
