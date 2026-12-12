@@ -21,6 +21,11 @@ load_dotenv()
 CHROMA_DIR = "CHROMA_DB"
 # EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
+"""@st.cache_resource, which is a decorator that loads and save objects 
+(like database instances, heavy AI Models, APIClients etc) into memory
+ to avoid recreate or loading them for every user interaction 
+"""
+
 
 @st.cache_resource
 def get_llama_client():
