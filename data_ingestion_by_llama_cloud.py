@@ -23,7 +23,7 @@ CHROMA_DIR = "CHROMA_DB"
 
 """@st.cache_resource, which is a decorator that loads and save objects 
 (like database instances, heavy AI Models, APIClients etc) into memory
- to avoid recreate or loading them for every user interaction 
+ to avoid recreate or loading them for every user interaction  to improve Response Time of System
 """
 
 
