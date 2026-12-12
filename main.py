@@ -38,7 +38,9 @@ def generate_answer(query, relevent_docs):
 
     User Question: {query}
     Answer:"""
-    client = get_genai_client()
+    client = (
+        get_genai_client()
+    )  # this function is wrapped in our @st.cache_resource() decorator
     response = client.models.generate_content(
         model="gemini-2.5-flash",  # this is Gemini's LLM model for response generation
         contents=prompt,
