@@ -1,23 +1,21 @@
 import os
-from pathlib import Path
 import time
+from pathlib import Path
 
 # import torch
 import streamlit as st
 from dotenv import load_dotenv
 
-from llama_cloud import LlamaCloud
+# from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_chroma import Chroma
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 # LlamaParse and its releted packages were depricated thus using LlamaCloud
 from langchain_text_splitters import (
     MarkdownHeaderTextSplitter,
     RecursiveCharacterTextSplitter,
 )
-
-# from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_chroma import Chroma
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
-
+from llama_cloud import LlamaCloud
 
 load_dotenv()
 
