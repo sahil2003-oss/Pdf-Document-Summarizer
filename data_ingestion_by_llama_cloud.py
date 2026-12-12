@@ -5,7 +5,10 @@ import time
 # import torch
 import streamlit as st
 from dotenv import load_dotenv
+
 from llama_cloud import LlamaCloud
+
+# LlamaParse and its releted packages were depricated thus using LlamaCloud
 from langchain_text_splitters import (
     MarkdownHeaderTextSplitter,
     RecursiveCharacterTextSplitter,
